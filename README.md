@@ -9,6 +9,7 @@ npm run dev
 ```
 
 Acesse http://localhost:3000.
+Link público na vercel: https://clone-tabnews-p3e8v6xj4-erickmacena1s-projects.vercel.app/
 
 ## Documentação
 
