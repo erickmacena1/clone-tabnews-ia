@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Capyroca',
+  title: 'TabNews — Em construção',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
