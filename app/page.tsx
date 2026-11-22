@@ -1,6 +1,8 @@
 import ConfettiBurst from './confetti-burst';
 
-export const dynamic = 'force-dynamic';
+// Gera a página estaticamente e a revalida a cada 5 minutos, em vez de
+// bloquear cada visita em uma chamada à API do TabNews.
+export const revalidate = 300;
 
 const TABNEWS_URL = 'https://www.tabnews.com.br';
 const CONTENTS_API_URL =
@@ -9,7 +11,7 @@ const CONTENTS_API_URL =
 async function getTotalContents(): Promise<number | null> {
   try {
     const response = await fetch(CONTENTS_API_URL, {
-      cache: 'no-store',
+      next: { revalidate: 300 },
       headers: { Accept: 'application/json' },
       signal: AbortSignal.timeout(5000),
     });
