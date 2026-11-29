@@ -24,6 +24,16 @@ npx prettier . --write
 - **Prettier:** configuração em `.prettierrc.json` e arquivos ignorados em
   `.prettierignore`. Use `npx prettier . --check` para apenas verificar a formatação.
 
+### Hook de pre-commit
+
+O projeto usa [Husky](https://typicode.github.io/husky/) e
+[lint-staged](https://github.com/lint-staged/lint-staged) para rodar ESLint e
+Prettier somente nos arquivos staged antes de cada commit. A configuração fica
+em `.husky/pre-commit` e `.lintstagedrc.json`, e o hook é instalado pelo script
+`prepare` ao rodar `npm install`.
+
+Para pular a verificação em um commit específico, use `git commit --no-verify`.
+
 ## Documentação
 
 - [Medição de tokens e avaliação do RTK](docs/runbooks/medicao-de-tokens.md)
