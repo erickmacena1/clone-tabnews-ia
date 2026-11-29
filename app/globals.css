@@ -13,12 +13,16 @@ body {
   display: grid;
   place-items: center;
   padding: 2rem;
-  background:
-    radial-gradient(circle at 50% 0%, #e8f5ef 0%, transparent 55%),
-    #f7f7f5;
+  background: radial-gradient(circle at 50% 0%, #e8f5ef 0%, transparent 55%), #f7f7f5;
   color: #1f2933;
   font-family:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
     sans-serif;
   -webkit-font-smoothing: antialiased;
 }

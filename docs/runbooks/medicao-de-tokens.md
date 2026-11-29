@@ -10,11 +10,11 @@
 - Créditos pré-pagos e limitados: a prioridade é reduzir desperdício sem aumentar risco de retrabalho.
 - Preços atuais (USD por 1M tokens):
 
-| Item | Off-peak | Peak |
-|---|---:|---:|
-| Input com cache hit | 0,003 | 0,006 |
-| Input com cache miss | 0,15 | 0,30 |
-| Output | 0,60 | 1,20 |
+| Item                 | Off-peak |  Peak |
+| -------------------- | -------: | ----: |
+| Input com cache hit  |    0,003 | 0,006 |
+| Input com cache miss |     0,15 |  0,30 |
+| Output               |     0,60 |  1,20 |
 
 - Peak: 01:00–04:00 e 06:00–10:00 UTC, seg–sex. Em Brasília: 22:00–01:00 e 03:00–07:00. Fora disso, off-peak (metade do preço).
 - **Cache hit é ~50× mais barato que cache miss.** Consequência: a taxa de acerto de cache e o número de turnos dominam a fatura; reduzir output de comando tem impacto secundário.
@@ -125,9 +125,9 @@ Reavaliar apenas se o RTK se mostrar insuficiente, testando em repositório desc
 
 ## Resultados
 
-| Data | Fase | Chamadas | Tokens novos | Cache read | Output | Cache hit % | Custo (US$) | Bash % | Observações |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| 2026-11-21 | baseline iniciado | 10 | 24.248 | 262.528 | 27.712 | 91,5% | — | 18,6% | Sessão de planejamento; não representa desenvolvimento |
+| Data       | Fase              | Chamadas | Tokens novos | Cache read | Output | Cache hit % | Custo (US$) | Bash % | Observações                                            |
+| ---------- | ----------------- | -------: | -----------: | ---------: | -----: | ----------: | ----------: | -----: | ------------------------------------------------------ |
+| 2026-11-21 | baseline iniciado |       10 |       24.248 |    262.528 | 27.712 |       91,5% |           — |  18,6% | Sessão de planejamento; não representa desenvolvimento |
 
 ## Referências
 

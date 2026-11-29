@@ -1,0 +1,17 @@
+# Dependências e artefatos de build
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# Arquivos gerados
+next-env.d.ts
+package-lock.json
+
+# Conteúdo de ferramentas/agentes externos
+.agents/
+.claude/
+
+# Assets binários
+public/
