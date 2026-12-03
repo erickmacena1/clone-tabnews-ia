@@ -24,6 +24,12 @@ npx prettier . --write
 - **Prettier:** configuração em `.prettierrc.json` e arquivos ignorados em
   `.prettierignore`. Use `npx prettier . --check` para apenas verificar a formatação.
 
+### Integração contínua
+
+Todo pull request roda o workflow `.github/workflows/lint.yml`, que verifica o
+ESLint (`npx eslint .`) e a formatação do Prettier (`npx prettier . --check`)
+em Node.js 24, com as dependências instaladas via `npm ci`.
+
 ### Hook de pre-commit
 
 O projeto usa [Husky](https://typicode.github.io/husky/) e
