@@ -12,14 +12,12 @@
     "next": "16.2.12",
     "react": "19.3.1",
     "react-confetti": "^6.4.0",
-    "react-dom": "19.3.1",
-    "three": "^0.187.0"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.187.0",
     "eslint": "^10.15.0",
     "eslint-config-next": "^16.4.6",
     "eslint-config-prettier": "^10.1.8",

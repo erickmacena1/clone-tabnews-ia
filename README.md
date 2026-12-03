@@ -2,6 +2,12 @@
 
 Implementação do https://tabnews.com.br para o https://curso.dev utilizando agentes de IA
 
+## Stack
+
+- Node.js 24.
+- Next.js com App Router, React e TypeScript.
+- ESLint, Prettier, Husky e lint-staged para qualidade de código.
+
 ## Como rodar
 
 ```bash
