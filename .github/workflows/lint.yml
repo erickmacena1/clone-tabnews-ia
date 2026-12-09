@@ -1,4 +1,4 @@
-name: Lint e Formatação
+name: Lint, Formatação e Testes
 
 on:
   pull_request:
@@ -44,3 +44,22 @@ jobs:
 
       - name: Verificar Prettier
         run: npx prettier . --check
+
+  testes:
+    name: Testes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v7
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build e testes de integração
+        run: npm test

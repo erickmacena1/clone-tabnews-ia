@@ -7,6 +7,7 @@ Implementação do https://tabnews.com.br para o https://curso.dev utilizando ag
 - Node.js 24.
 - Next.js com App Router, React e TypeScript.
 - ESLint, Prettier, Husky e lint-staged para qualidade de código.
+- Vitest para testes de integração das rotas.
 
 ## Como rodar
 
@@ -17,6 +18,17 @@ npm run dev
 
 Acesse http://localhost:3000.
 Link público na vercel: https://clone-tabnews-p3e8v6xj4-erickmacena1s-projects.vercel.app/
+
+## Testes
+
+```bash
+npm test
+```
+
+O comando faz o build de produção (`next build`), inicia o `next start` em uma
+porta livre e roda os testes de integração com Vitest. Os testes verificam que a
+home responde `200` com o título "Em construção" e que uma rota inexistente
+responde `404`. Ao final, o servidor é encerrado automaticamente.
 
 ## Lint e formatação
 
@@ -33,8 +45,9 @@ npx prettier . --write
 ### Integração contínua
 
 Todo pull request roda o workflow `.github/workflows/lint.yml`, que verifica o
-ESLint (`npx eslint .`) e a formatação do Prettier (`npx prettier . --check`)
-em Node.js 24, com as dependências instaladas via `npm ci`.
+ESLint (`npx eslint .`), a formatação do Prettier (`npx prettier . --check`) e
+os testes de integração (`npm test`) em Node.js 24, com as dependências
+instaladas via `npm ci`.
 
 ### Hook de pre-commit
 
