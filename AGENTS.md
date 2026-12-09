@@ -13,6 +13,7 @@ Guia para agentes de IA que trabalharem neste repositório.
 
 - Next.js com App Router, React e TypeScript em modo estrito.
 - ESLint com flat config (`eslint.config.mjs`) e Prettier (`.prettierrc.json`).
+- Vitest para testes de integração das rotas.
 - Husky + lint-staged no hook de pre-commit.
 - Versões exatas e dependências: consulte `package.json` / `package-lock.json`.
 
@@ -23,6 +24,7 @@ npm install             # instala dependências e o hook de pre-commit
 npm run dev             # desenvolvimento em http://localhost:3000
 npm run build           # build de produção
 npm start               # serve o build de produção
+npm test                # build + testes de integração com Vitest
 
 npx eslint .            # verifica o código com ESLint
 npx prettier . --check  # verifica a formatação
@@ -38,6 +40,7 @@ npx prettier . --write  # corrige a formatação
 app/                # rotas e layout (App Router)
 public/             # assets estáticos servidos na raiz
 docs/               # documentação e runbooks
+tests/              # testes de integração (Vitest) e globalSetup do servidor
 .github/workflows/  # CI que verifica ESLint e Prettier em pull requests
 .husky/             # hooks do git (pre-commit)
 .agents/            # skills de agentes de IA
@@ -50,7 +53,7 @@ Na raiz ficam `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.lint
 ## Lint, formatação e CI
 
 - **Pre-commit:** `.husky/pre-commit` roda `lint-staged`, que aplica `eslint --fix` e `prettier --write` somente nos arquivos staged, conforme `.lintstagedrc.json`. Use `git commit --no-verify` para pular pontualmente.
-- **CI:** `.github/workflows/lint.yml` roda em todo pull request com Node.js 24, executando `npm ci`, `npx eslint .` e `npx prettier . --check`.
+- **CI:** `.github/workflows/lint.yml` roda em todo pull request com Node.js 24, executando `npm ci`, `npx eslint .`, `npx prettier . --check` e `npm test`.
 - Antes de abrir um PR, rode as mesmas verificações localmente: `npx eslint . && npx prettier . --check`.
 - `.prettierignore` exclui dependências, artefatos de build, `package-lock.json`, `next-env.d.ts`, `.agents/`, `.claude/` e `public/`.
 
@@ -62,5 +65,6 @@ Na raiz ficam `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.lint
 - Assets em `public/` são servidos a partir da raiz (`/arquivo.ext`).
 - TypeScript estrito: evite `any` e siga o estilo do código ao redor.
 - Commits seguem estilo conventional em português (`feat:`, `fix:`, `refactor:`, `doc:`, `ci:`, `test:`, `chore:`).
-- Antes de concluir uma mudança, rode `npm run build`, `npx eslint .` e `npx prettier . --check`; valide a aplicação com `npm run dev`.
+- Antes de concluir uma mudança, rode `npm test`, `npx eslint .` e `npx prettier . --check`; valide a aplicação com `npm run dev`.
+- `npm test` roda `next build` e depois o Vitest. O `tests/global-setup.ts` inicia um `next start` em uma porta livre, espera o servidor responder, fornece a URL via `project.provide('baseUrl', ...)` e encerra o servidor no teardown.
 - Atualize README/docs quando comandos, comportamento ou estrutura mudarem.
