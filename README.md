@@ -19,16 +19,63 @@ npm run dev
 Acesse http://localhost:3000.
 Link público na vercel: https://clone-tabnews-p3e8v6xj4-erickmacena1s-projects.vercel.app/
 
+### Banco de dados local (PostgreSQL 19.0)
+
+O banco roda em Docker via `docker-compose.yml`, usando a imagem
+`postgres:19.0` e as variáveis definidas em `.env.development` (arquivo
+ignorado pelo git). Para subir o banco:
+
+```bash
+docker compose up -d
+```
+
+A conexão fica disponível em `localhost:5432` (veja `DATABASE_URL` no
+`.env.development`). Para verificar o status e os logs:
+
+```bash
+docker compose ps
+docker compose logs postgres
+```
+
+Para parar o banco sem apagar os dados:
+
+```bash
+docker compose down
+```
+
 ## Testes
 
 ```bash
+docker compose up -d
 npm test
 ```
 
 O comando faz o build de produção (`next build`), inicia o `next start` em uma
 porta livre e roda os testes de integração com Vitest. Os testes verificam que a
-home responde `200` com o título "Em construção" e que uma rota inexistente
-responde `404`. Ao final, o servidor é encerrado automaticamente.
+home responde `200` com o título "Em construção", que uma rota inexistente
+responde `404` e que `/api/v1/status` consulta o PostgreSQL de verdade. O banco
+local precisa estar rodando; no CI o workflow sobe um serviço `postgres:19.0`.
+Ao final, o servidor é encerrado automaticamente.
+
+## API
+
+### `GET /api/v1/status`
+
+Retorna a data/hora atual (`updated_at`) e os dados do banco em
+`dependencies.database`:
+
+```json
+{
+  "updated_at": "2026-12-21T12:00:00.000Z",
+  "dependencies": {
+    "database": {
+      "version": "19.0 (Debian 19.0-2.pgdg13+1)",
+      "max_connections": 100,
+      "opened_connections": 1
+    }
+  }
+}
+```
 
 ## Lint e formatação
 
