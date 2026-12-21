@@ -48,6 +48,20 @@ jobs:
   testes:
     name: Testes
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: tabnews
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d tabnews"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Checkout do código
         uses: actions/checkout@v7
@@ -62,4 +76,6 @@ jobs:
         run: npm ci
 
       - name: Build e testes de integração
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/tabnews
         run: npm test

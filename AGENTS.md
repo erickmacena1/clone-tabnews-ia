@@ -64,6 +64,7 @@ Na raiz ficam `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.lint
 - `next/font/google` baixa fontes durante o build; builds sem rede podem falhar.
 - Assets em `public/` são servidos a partir da raiz (`/arquivo.ext`).
 - TypeScript estrito: evite `any` e siga o estilo do código ao redor.
+- **Testes E2E:** toda rota precisa de um teste E2E em `tests/` que acesse o servidor e o banco de dados de verdade, sem mocks. Os testes rodam via `npm test`, que faz o build, inicia o `next start` e consulta o PostgreSQL local — suba o banco com `docker compose up -d` antes de rodar.
 - Commits seguem estilo conventional em português (`feat:`, `fix:`, `refactor:`, `doc:`, `ci:`, `test:`, `chore:`).
 - Antes de concluir uma mudança, rode `npm test`, `npx eslint .` e `npx prettier . --check`; valide a aplicação com `npm run dev`.
 - `npm test` roda `next build` e depois o Vitest. O `tests/global-setup.ts` inicia um `next start` em uma porta livre, espera o servidor responder, fornece a URL via `project.provide('baseUrl', ...)` e encerra o servidor no teardown.

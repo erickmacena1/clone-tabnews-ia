@@ -1,4 +1,5 @@
 import { spawn, type ChildProcess } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { createRequire } from 'node:module';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -78,6 +79,13 @@ async function stopServer(child: ChildProcess) {
 }
 
 export default async function setup(project: TestProject) {
+  // Em produção o Next não carrega `.env.development`; os testes E2E precisam
+  // das variáveis do banco local. Variáveis já definidas no ambiente têm
+  // precedência (útil no CI).
+  if (!process.env.DATABASE_URL && existsSync('.env.development')) {
+    process.loadEnvFile('.env.development');
+  }
+
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
   let spawnError: Error | undefined;
