@@ -30,7 +30,12 @@ docker compose up -d
 ```
 
 A conexão fica disponível em `localhost:5432` (veja `DATABASE_URL` no
-`.env.development`). Para verificar o status e os logs:
+`.env.development`). A aplicação prioriza `DATABASE_URL`; se ela não existir, usa
+`POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD` e
+`POSTGRES_DB`. O SSL é ativado automaticamente para hosts remotos (como Neon) e
+pode ser controlado via `sslmode` na `DATABASE_URL` (`disable`, `require`,
+`verify-full` etc.) ou `POSTGRES_SSL` para as credenciais separadas. Para
+verificar o status e os logs:
 
 ```bash
 docker compose ps
