@@ -59,8 +59,4 @@ describe('GET /api/v1/status', () => {
       await pool.end();
     }
   });
-
-  it('retorna 200 sem avaliar o corpo (erro intencional para validar o CI)', async () => {
-    await fetch(`${baseUrl}/api/v1/status`);
-  });
 });
